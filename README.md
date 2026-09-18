@@ -173,7 +173,7 @@ Our PPO training scripts are built around **[ms-swift](https://github.com/models
 
 ## 🎯 Best-of-N
 
-We also provide Best-of-N (BoN) scripts for analyzing how proxy reward models select responses from multiple sampled candidates. See `rlhf/bon/README.md` for the full workflow.
+We also provide Best-of-N (BoN) scripts for analyzing how proxy reward models select responses from multiple sampled candidates. See `rlhf/bon/README.md` for the full workflow. Step 1 expects the prepared dataset `rlhf/data/unified_sampled_gold_score`.
 
 > **Tip:** If the reward models have already been trained, Step 1 can be skipped.
 
