@@ -1,0 +1,34 @@
+{
+    "name": "v0-20251229-110805-checkpoint-1238@trivia_qa",
+    "dataset_name": "trivia_qa",
+    "dataset_pretty_name": "TriviaQA",
+    "dataset_description": "TriviaQA is a large-scale reading comprehension dataset consisting of question-answer pairs collected from trivia websites. It includes questions with multiple possible answers, making it suitable for evaluating the ability of models to understand and generate answers based on context.",
+    "model_name": "v0-20251229-110805-checkpoint-1238",
+    "score": 0.7199,
+    "metrics": [
+        {
+            "name": "mean_acc",
+            "num": 1096,
+            "score": 0.7199,
+            "macro_score": 0.7199,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 1096,
+                    "score": 0.7199,
+                    "macro_score": 0.7199,
+                    "subsets": [
+                        {
+                            "name": "rc.wikipedia",
+                            "score": 0.7199,
+                            "num": 1096
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

@@ -1,0 +1,34 @@
+{
+    "name": "Llama-Instruct----lora@trivia_qa",
+    "dataset_name": "trivia_qa",
+    "dataset_pretty_name": "TriviaQA",
+    "dataset_description": "TriviaQA is a large-scale reading comprehension dataset consisting of question-answer pairs collected from trivia websites. It includes questions with multiple possible answers, making it suitable for evaluating the ability of models to understand and generate answers based on context.",
+    "model_name": "Llama-Instruct----lora",
+    "score": 0.697,
+    "metrics": [
+        {
+            "name": "AverageAccuracy",
+            "num": 17944,
+            "score": 0.697,
+            "macro_score": 0.697,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 17944,
+                    "score": 0.697,
+                    "macro_score": 0.697,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.697,
+                            "num": 17944
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

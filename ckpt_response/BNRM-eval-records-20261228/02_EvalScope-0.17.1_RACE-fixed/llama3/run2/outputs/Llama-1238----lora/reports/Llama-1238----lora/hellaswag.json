@@ -1,0 +1,34 @@
+{
+    "name": "Llama-1238----lora@hellaswag",
+    "dataset_name": "hellaswag",
+    "dataset_pretty_name": "HellaSwag",
+    "dataset_description": "HellaSwag is a benchmark for commonsense reasoning in natural language understanding tasks. It consists of multiple-choice questions where the model must select the most plausible continuation of a given context.",
+    "model_name": "Llama-1238----lora",
+    "score": 0.7602,
+    "metrics": [
+        {
+            "name": "AverageAccuracy",
+            "num": 10042,
+            "score": 0.7602,
+            "macro_score": 0.7602,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 10042,
+                    "score": 0.7602,
+                    "macro_score": 0.7602,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.7602,
+                            "num": 10042
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

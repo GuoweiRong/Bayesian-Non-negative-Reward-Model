@@ -1,0 +1,34 @@
+{
+    "name": "Llama-Instruct----lora@humaneval",
+    "dataset_name": "humaneval",
+    "dataset_pretty_name": "HumanEval",
+    "dataset_description": "HumanEval is a benchmark for evaluating the ability of code generation models to write Python functions based on given specifications. It consists of programming tasks with a defined input-output behavior.",
+    "model_name": "Llama-Instruct----lora",
+    "score": 0.6463,
+    "metrics": [
+        {
+            "name": "Pass@1",
+            "num": 164,
+            "score": 0.6463,
+            "macro_score": 0.6463,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 164,
+                    "score": 0.6463,
+                    "macro_score": 0.6463,
+                    "subsets": [
+                        {
+                            "name": "openai_humaneval",
+                            "score": 0.6463,
+                            "num": 164
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

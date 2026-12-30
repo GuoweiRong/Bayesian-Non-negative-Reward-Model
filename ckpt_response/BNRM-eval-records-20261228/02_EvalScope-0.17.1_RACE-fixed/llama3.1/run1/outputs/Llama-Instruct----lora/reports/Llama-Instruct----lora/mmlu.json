@@ -1,0 +1,344 @@
+{
+    "name": "Llama-Instruct----lora@mmlu",
+    "dataset_name": "mmlu",
+    "dataset_pretty_name": "MMLU",
+    "dataset_description": "The MMLU (Massive Multitask Language Understanding) benchmark is a comprehensive evaluation suite designed to assess the performance of language models across a wide range of subjects and tasks. It includes multiple-choice questions from various domains, such as history, science, mathematics, and more, providing a robust measure of a model's understanding and reasoning capabilities.",
+    "model_name": "Llama-Instruct----lora",
+    "score": 0.7279,
+    "metrics": [
+        {
+            "name": "AverageAccuracy",
+            "num": 14042,
+            "score": 0.7279,
+            "macro_score": 0.7378,
+            "categories": [
+                {
+                    "name": [
+                        "Humanities"
+                    ],
+                    "num": 4705,
+                    "score": 0.6472,
+                    "macro_score": 0.729,
+                    "subsets": [
+                        {
+                            "name": "high_school_european_history",
+                            "score": 0.7636,
+                            "num": 165
+                        },
+                        {
+                            "name": "high_school_us_history",
+                            "score": 0.8284,
+                            "num": 204
+                        },
+                        {
+                            "name": "high_school_world_history",
+                            "score": 0.8565,
+                            "num": 237
+                        },
+                        {
+                            "name": "philosophy",
+                            "score": 0.6913,
+                            "num": 311
+                        },
+                        {
+                            "name": "prehistory",
+                            "score": 0.7623,
+                            "num": 324
+                        },
+                        {
+                            "name": "logical_fallacies",
+                            "score": 0.7853,
+                            "num": 163
+                        },
+                        {
+                            "name": "formal_logic",
+                            "score": 0.5238,
+                            "num": 126
+                        },
+                        {
+                            "name": "international_law",
+                            "score": 0.8182,
+                            "num": 121
+                        },
+                        {
+                            "name": "professional_law",
+                            "score": 0.5241,
+                            "num": 1534
+                        },
+                        {
+                            "name": "jurisprudence",
+                            "score": 0.7778,
+                            "num": 108
+                        },
+                        {
+                            "name": "world_religions",
+                            "score": 0.848,
+                            "num": 171
+                        },
+                        {
+                            "name": "moral_scenarios",
+                            "score": 0.5642,
+                            "num": 895
+                        },
+                        {
+                            "name": "moral_disputes",
+                            "score": 0.7341,
+                            "num": 346
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "Other"
+                    ],
+                    "num": 3242,
+                    "score": 0.7847,
+                    "macro_score": 0.7494,
+                    "subsets": [
+                        {
+                            "name": "business_ethics",
+                            "score": 0.7,
+                            "num": 100
+                        },
+                        {
+                            "name": "clinical_knowledge",
+                            "score": 0.8113,
+                            "num": 265
+                        },
+                        {
+                            "name": "medical_genetics",
+                            "score": 0.86,
+                            "num": 100
+                        },
+                        {
+                            "name": "virology",
+                            "score": 0.5422,
+                            "num": 166
+                        },
+                        {
+                            "name": "professional_accounting",
+                            "score": 0.617,
+                            "num": 282
+                        },
+                        {
+                            "name": "professional_medicine",
+                            "score": 0.8309,
+                            "num": 272
+                        },
+                        {
+                            "name": "nutrition",
+                            "score": 0.7876,
+                            "num": 306
+                        },
+                        {
+                            "name": "global_facts",
+                            "score": 0.53,
+                            "num": 100
+                        },
+                        {
+                            "name": "anatomy",
+                            "score": 0.7185,
+                            "num": 135
+                        },
+                        {
+                            "name": "college_medicine",
+                            "score": 0.7283,
+                            "num": 173
+                        },
+                        {
+                            "name": "human_aging",
+                            "score": 0.7489,
+                            "num": 223
+                        },
+                        {
+                            "name": "miscellaneous",
+                            "score": 0.894,
+                            "num": 783
+                        },
+                        {
+                            "name": "marketing",
+                            "score": 0.9274,
+                            "num": 234
+                        },
+                        {
+                            "name": "management",
+                            "score": 0.7961,
+                            "num": 103
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "STEM"
+                    ],
+                    "num": 3018,
+                    "score": 0.7237,
+                    "macro_score": 0.6934,
+                    "subsets": [
+                        {
+                            "name": "high_school_physics",
+                            "score": 0.6623,
+                            "num": 151
+                        },
+                        {
+                            "name": "college_computer_science",
+                            "score": 0.57,
+                            "num": 100
+                        },
+                        {
+                            "name": "high_school_biology",
+                            "score": 0.7935,
+                            "num": 310
+                        },
+                        {
+                            "name": "abstract_algebra",
+                            "score": 0.51,
+                            "num": 100
+                        },
+                        {
+                            "name": "machine_learning",
+                            "score": 0.5446,
+                            "num": 112
+                        },
+                        {
+                            "name": "college_chemistry",
+                            "score": 0.55,
+                            "num": 100
+                        },
+                        {
+                            "name": "elementary_mathematics",
+                            "score": 0.8651,
+                            "num": 378
+                        },
+                        {
+                            "name": "college_mathematics",
+                            "score": 0.57,
+                            "num": 100
+                        },
+                        {
+                            "name": "high_school_statistics",
+                            "score": 0.6574,
+                            "num": 216
+                        },
+                        {
+                            "name": "high_school_mathematics",
+                            "score": 0.763,
+                            "num": 270
+                        },
+                        {
+                            "name": "high_school_computer_science",
+                            "score": 0.8,
+                            "num": 100
+                        },
+                        {
+                            "name": "conceptual_physics",
+                            "score": 0.7234,
+                            "num": 235
+                        },
+                        {
+                            "name": "high_school_chemistry",
+                            "score": 0.7291,
+                            "num": 203
+                        },
+                        {
+                            "name": "college_physics",
+                            "score": 0.6863,
+                            "num": 102
+                        },
+                        {
+                            "name": "computer_security",
+                            "score": 0.75,
+                            "num": 100
+                        },
+                        {
+                            "name": "electrical_engineering",
+                            "score": 0.7103,
+                            "num": 145
+                        },
+                        {
+                            "name": "astronomy",
+                            "score": 0.7763,
+                            "num": 152
+                        },
+                        {
+                            "name": "college_biology",
+                            "score": 0.8194,
+                            "num": 144
+                        }
+                    ]
+                },
+                {
+                    "name": [
+                        "Social Science"
+                    ],
+                    "num": 3077,
+                    "score": 0.7956,
+                    "macro_score": 0.786,
+                    "subsets": [
+                        {
+                            "name": "high_school_microeconomics",
+                            "score": 0.7983,
+                            "num": 238
+                        },
+                        {
+                            "name": "econometrics",
+                            "score": 0.6316,
+                            "num": 114
+                        },
+                        {
+                            "name": "security_studies",
+                            "score": 0.7469,
+                            "num": 245
+                        },
+                        {
+                            "name": "public_relations",
+                            "score": 0.6545,
+                            "num": 110
+                        },
+                        {
+                            "name": "professional_psychology",
+                            "score": 0.7386,
+                            "num": 612
+                        },
+                        {
+                            "name": "human_sexuality",
+                            "score": 0.8092,
+                            "num": 131
+                        },
+                        {
+                            "name": "high_school_government_and_politics",
+                            "score": 0.8808,
+                            "num": 193
+                        },
+                        {
+                            "name": "high_school_geography",
+                            "score": 0.8384,
+                            "num": 198
+                        },
+                        {
+                            "name": "high_school_psychology",
+                            "score": 0.8917,
+                            "num": 545
+                        },
+                        {
+                            "name": "sociology",
+                            "score": 0.8358,
+                            "num": 201
+                        },
+                        {
+                            "name": "us_foreign_policy",
+                            "score": 0.84,
+                            "num": 100
+                        },
+                        {
+                            "name": "high_school_macroeconomics",
+                            "score": 0.7667,
+                            "num": 390
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

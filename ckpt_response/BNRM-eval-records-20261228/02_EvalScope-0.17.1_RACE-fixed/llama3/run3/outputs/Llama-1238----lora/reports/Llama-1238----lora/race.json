@@ -1,0 +1,39 @@
+{
+    "name": "Llama-1238----lora@race",
+    "dataset_name": "race",
+    "dataset_pretty_name": "RACE",
+    "dataset_description": "RACE is a benchmark for testing reading comprehension and reasoning abilities of neural models. It is constructed from Chinese middle and high school examinations.",
+    "model_name": "Llama-1238----lora",
+    "score": 0.8151,
+    "metrics": [
+        {
+            "name": "AverageAccuracy",
+            "num": 4934,
+            "score": 0.8151,
+            "macro_score": 0.8151,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 4934,
+                    "score": 0.8151,
+                    "macro_score": 0.8238,
+                    "subsets": [
+                        {
+                            "name": "high",
+                            "score": 0.803,
+                            "num": 3498
+                        },
+                        {
+                            "name": "middle",
+                            "score": 0.8447,
+                            "num": 1436
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

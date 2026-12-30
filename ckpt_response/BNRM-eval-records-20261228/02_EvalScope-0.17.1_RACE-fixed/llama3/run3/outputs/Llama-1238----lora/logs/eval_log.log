@@ -1,0 +1,974 @@
+2026-12-28 07:13:54,258 - evalscope - WARNING - Output type generation is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,381 - evalscope - WARNING - Output type multiple_choice_logits is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,403 - evalscope - WARNING - Output type generation is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,425 - evalscope - WARNING - Output type generation is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,448 - evalscope - WARNING - Output type multiple_choice_logits is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,470 - evalscope - WARNING - Output type generation is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,506 - evalscope - WARNING - Output type generation is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,530 - evalscope - WARNING - Output type generation is not supported for service evaluation. Using server model adapter instead.
+2026-12-28 07:13:54,554 - evalscope - INFO - Dump task config to outputs/Llama-1238----lora/configs/task_config_cd3b4d.yaml
+2026-12-28 07:13:54,576 - evalscope - INFO - {
+    "model": "Llama-1238----lora",
+    "model_id": "Llama-1238----lora",
+    "model_args": {
+        "revision": "master",
+        "precision": "torch.float16",
+        "device_map": "auto"
+    },
+    "model_task": "text_generation",
+    "template_type": null,
+    "chat_template": null,
+    "datasets": [
+        "gsm8k",
+        "hellaswag",
+        "mmlu",
+        "ifeval",
+        "race",
+        "bbh",
+        "humaneval",
+        "trivia_qa"
+    ],
+    "dataset_args": {
+        "gsm8k": {
+            "name": "gsm8k",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/gsm8k",
+            "model_adapter": "generation",
+            "output_types": [
+                "generation"
+            ],
+            "subset_list": [
+                "main"
+            ],
+            "metric_list": [
+                "AverageAccuracy"
+            ],
+            "few_shot_num": 4,
+            "few_shot_random": false,
+            "train_split": null,
+            "eval_split": "test",
+            "prompt_template": "Question: {query}\nLet's think step by step\nAnswer:",
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "GSM8K",
+            "description": "GSM8K (Grade School Math 8K) is a dataset of grade school math problems, designed to evaluate the mathematical reasoning abilities of AI models.",
+            "tags": [
+                "Mathematics"
+            ],
+            "filters": null,
+            "extra_params": {}
+        },
+        "hellaswag": {
+            "name": "hellaswag",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/hellaswag",
+            "model_adapter": "multiple_choice_logits",
+            "output_types": [
+                "multiple_choice_logits",
+                "generation"
+            ],
+            "subset_list": [
+                "default"
+            ],
+            "metric_list": [
+                "AverageAccuracy"
+            ],
+            "few_shot_num": 0,
+            "few_shot_random": false,
+            "train_split": "train",
+            "eval_split": "validation",
+            "prompt_template": "{query}",
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "HellaSwag",
+            "description": "HellaSwag is a benchmark for commonsense reasoning in natural language understanding tasks. It consists of multiple-choice questions where the model must select the most plausible continuation of a given context.",
+            "tags": [
+                "Commonsense",
+                "MCQ",
+                "Knowledge"
+            ],
+            "filters": null,
+            "extra_params": {}
+        },
+        "mmlu": {
+            "name": "mmlu",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/mmlu",
+            "model_adapter": "generation",
+            "output_types": [
+                "multiple_choice_logits",
+                "generation"
+            ],
+            "subset_list": [
+                "high_school_european_history",
+                "business_ethics",
+                "clinical_knowledge",
+                "medical_genetics",
+                "high_school_us_history",
+                "high_school_physics",
+                "high_school_world_history",
+                "virology",
+                "high_school_microeconomics",
+                "econometrics",
+                "college_computer_science",
+                "high_school_biology",
+                "abstract_algebra",
+                "professional_accounting",
+                "philosophy",
+                "professional_medicine",
+                "nutrition",
+                "global_facts",
+                "machine_learning",
+                "security_studies",
+                "public_relations",
+                "professional_psychology",
+                "prehistory",
+                "anatomy",
+                "human_sexuality",
+                "college_medicine",
+                "high_school_government_and_politics",
+                "college_chemistry",
+                "logical_fallacies",
+                "high_school_geography",
+                "elementary_mathematics",
+                "human_aging",
+                "college_mathematics",
+                "high_school_psychology",
+                "formal_logic",
+                "high_school_statistics",
+                "international_law",
+                "high_school_mathematics",
+                "high_school_computer_science",
+                "conceptual_physics",
+                "miscellaneous",
+                "high_school_chemistry",
+                "marketing",
+                "professional_law",
+                "management",
+                "college_physics",
+                "jurisprudence",
+                "world_religions",
+                "sociology",
+                "us_foreign_policy",
+                "high_school_macroeconomics",
+                "computer_security",
+                "moral_scenarios",
+                "moral_disputes",
+                "electrical_engineering",
+                "astronomy",
+                "college_biology"
+            ],
+            "metric_list": [
+                "AverageAccuracy"
+            ],
+            "few_shot_num": 0,
+            "few_shot_random": false,
+            "train_split": "train",
+            "eval_split": "test",
+            "prompt_template": "Answer the following multiple choice question about {subset_name}. The last line of your response should be of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCD. Think step by step before answering.\n\n{query}",
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "MMLU",
+            "description": "The MMLU (Massive Multitask Language Understanding) benchmark is a comprehensive evaluation suite designed to assess the performance of language models across a wide range of subjects and tasks. It includes multiple-choice questions from various domains, such as history, science, mathematics, and more, providing a robust measure of a model's understanding and reasoning capabilities.",
+            "tags": [
+                "Knowledge",
+                "MCQ"
+            ],
+            "filters": null,
+            "extra_params": {}
+        },
+        "ifeval": {
+            "name": "ifeval",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/ifeval",
+            "model_adapter": "generation",
+            "output_types": [
+                "generation"
+            ],
+            "subset_list": [
+                "default"
+            ],
+            "metric_list": [
+                "prompt_level_strict_acc",
+                "inst_level_strict_acc",
+                "prompt_level_loose_acc",
+                "inst_level_loose_acc"
+            ],
+            "few_shot_num": 0,
+            "few_shot_random": false,
+            "train_split": null,
+            "eval_split": "train",
+            "prompt_template": "",
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "IFEval",
+            "description": "IFEval is a benchmark for evaluating instruction-following language models, focusing on their ability to understand and respond to various prompts. It includes a diverse set of tasks and metrics to assess model performance comprehensively.",
+            "tags": [
+                "Instruction-Following"
+            ],
+            "filters": null,
+            "extra_params": {}
+        },
+        "race": {
+            "name": "race",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/race",
+            "model_adapter": "multiple_choice_logits",
+            "output_types": [
+                "multiple_choice_logits",
+                "generation"
+            ],
+            "subset_list": [
+                "high",
+                "middle"
+            ],
+            "metric_list": [
+                "AverageAccuracy"
+            ],
+            "few_shot_num": 3,
+            "few_shot_random": false,
+            "train_split": "train",
+            "eval_split": "test",
+            "prompt_template": null,
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "RACE",
+            "description": "RACE is a benchmark for testing reading comprehension and reasoning abilities of neural models. It is constructed from Chinese middle and high school examinations.",
+            "tags": [
+                "Reasoning",
+                "MCQ"
+            ],
+            "filters": null,
+            "extra_params": {}
+        },
+        "bbh": {
+            "name": "bbh",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/bbh",
+            "model_adapter": "generation",
+            "output_types": [
+                "generation"
+            ],
+            "subset_list": [
+                "temporal_sequences",
+                "disambiguation_qa",
+                "date_understanding",
+                "tracking_shuffled_objects_three_objects",
+                "penguins_in_a_table",
+                "geometric_shapes",
+                "snarks",
+                "ruin_names",
+                "tracking_shuffled_objects_seven_objects",
+                "tracking_shuffled_objects_five_objects",
+                "logical_deduction_three_objects",
+                "hyperbaton",
+                "logical_deduction_five_objects",
+                "logical_deduction_seven_objects",
+                "movie_recommendation",
+                "salient_translation_error_detection",
+                "reasoning_about_colored_objects",
+                "multistep_arithmetic_two",
+                "navigate",
+                "dyck_languages",
+                "word_sorting",
+                "sports_understanding",
+                "boolean_expressions",
+                "object_counting",
+                "formal_fallacies",
+                "causal_judgement",
+                "web_of_lies"
+            ],
+            "metric_list": [
+                "AverageAccuracy"
+            ],
+            "few_shot_num": 3,
+            "few_shot_random": false,
+            "train_split": null,
+            "eval_split": "test",
+            "prompt_template": "Q: {query}\nA: Let's think step by step.",
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "BBH",
+            "description": "The BBH (Big Bench Hard) benchmark is a collection of challenging tasks designed to evaluate the reasoning capabilities of AI models. It includes both free-form and multiple-choice tasks, covering a wide range of reasoning skills.",
+            "tags": [
+                "Reasoning"
+            ],
+            "filters": null,
+            "extra_params": {}
+        },
+        "humaneval": {
+            "name": "humaneval",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/humaneval/humaneval.json",
+            "model_adapter": "generation",
+            "output_types": [
+                "generation"
+            ],
+            "subset_list": [
+                "openai_humaneval"
+            ],
+            "metric_list": [
+                "Pass@1"
+            ],
+            "few_shot_num": 0,
+            "few_shot_random": false,
+            "train_split": null,
+            "eval_split": "test",
+            "prompt_template": "Read the following function signature and docstring, and fully implement the function described. Your response should only contain the code for this function.\n{query}",
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "HumanEval",
+            "description": "HumanEval is a benchmark for evaluating the ability of code generation models to write Python functions based on given specifications. It consists of programming tasks with a defined input-output behavior.",
+            "tags": [
+                "Coding"
+            ],
+            "filters": null,
+            "extra_params": {
+                "num_workers": 4,
+                "timeout": 4
+            }
+        },
+        "trivia_qa": {
+            "name": "trivia_qa",
+            "dataset_id": "/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/trivia_qa",
+            "model_adapter": "generation",
+            "output_types": [
+                "generation"
+            ],
+            "subset_list": [
+                "default"
+            ],
+            "metric_list": [
+                "AverageAccuracy"
+            ],
+            "few_shot_num": 5,
+            "few_shot_random": false,
+            "train_split": "dev",
+            "eval_split": "test",
+            "prompt_template": null,
+            "system_prompt": null,
+            "query_template": null,
+            "pretty_name": "TriviaQA",
+            "description": "TriviaQA is a large-scale reading comprehension dataset consisting of question-answer pairs collected from trivia websites. It includes questions with multiple possible answers, making it suitable for evaluating the ability of models to understand and generate answers based on context.",
+            "tags": [
+                "QA",
+                "Reading Comprehension"
+            ],
+            "filters": null,
+            "extra_params": {}
+        }
+    },
+    "dataset_dir": "/data/guowei/tmp/bnrm-DIR-bbh3-racefix-20261228/BNRM-OpenRLHF-1238/cache/ms/datasets",
+    "dataset_hub": "modelscope",
+    "generation_config": {
+        "do_sample": true,
+        "temperature": 0.7,
+        "max_new_tokens": 2048
+    },
+    "eval_type": "service",
+    "eval_backend": "Native",
+    "eval_config": null,
+    "stage": "all",
+    "limit": null,
+    "eval_batch_size": 16,
+    "mem_cache": false,
+    "use_cache": "outputs/Llama-1238----lora",
+    "work_dir": "outputs/Llama-1238----lora",
+    "outputs": null,
+    "ignore_errors": true,
+    "debug": false,
+    "dry_run": false,
+    "seed": 42,
+    "api_url": "http://127.0.0.1:8801/v1",
+    "api_key": "EMPTY",
+    "timeout": null,
+    "stream": false,
+    "judge_strategy": "auto",
+    "judge_worker_num": 1,
+    "judge_model_args": {},
+    "analysis_report": false
+}
+2026-12-28 07:13:54,576 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/gsm8k
+2026-12-28 07:13:54,577 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/gsm8k
+2026-12-28 07:13:54,588 - evalscope - INFO - Use settings: > few_shot_num: 4, > few_shot_split: None, > target_eval_split: test
+2026-12-28 07:19:12,315 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/gsm8k_main.jsonl.
+2026-12-28 07:19:12,949 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/gsm8k report table:
++--------------------+-----------+-----------------+----------+-------+---------+---------+
+| Model              | Dataset   | Metric          | Subset   |   Num |   Score | Cat.0   |
++====================+===========+=================+==========+=======+=========+=========+
+| Llama-1238----lora | gsm8k     | AverageAccuracy | main     |  1319 |   0.765 | default |
++--------------------+-----------+-----------------+----------+-------+---------+---------+ 
+
+2026-12-28 07:19:12,949 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 07:19:12,950 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/gsm8k.json 
+
+2026-12-28 07:19:12,950 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/gsm8k
+2026-12-28 07:19:12,957 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/hellaswag
+2026-12-28 07:19:12,971 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/hellaswag
+2026-12-28 07:19:13,171 - evalscope - INFO - Use settings: > few_shot_num: 0, > few_shot_split: train, > target_eval_split: validation
+2026-12-28 07:31:46,703 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/hellaswag_default.jsonl.
+2026-12-28 07:31:49,729 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/hellaswag report table:
++--------------------+-----------+-----------------+----------+-------+---------+---------+
+| Model              | Dataset   | Metric          | Subset   |   Num |   Score | Cat.0   |
++====================+===========+=================+==========+=======+=========+=========+
+| Llama-1238----lora | hellaswag | AverageAccuracy | default  | 10042 |  0.7606 | default |
++--------------------+-----------+-----------------+----------+-------+---------+---------+ 
+
+2026-12-28 07:31:49,729 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 07:31:49,730 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/hellaswag.json 
+
+2026-12-28 07:31:49,730 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/hellaswag
+2026-12-28 07:31:49,802 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/mmlu
+2026-12-28 07:31:49,803 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/mmlu
+2026-12-28 07:31:50,173 - evalscope - INFO - Use settings: > few_shot_num: 0, > few_shot_split: train, > target_eval_split: test
+2026-12-28 07:31:55,752 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_european_history.jsonl.
+2026-12-28 07:31:59,136 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_business_ethics.jsonl.
+2026-12-28 07:32:07,153 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_clinical_knowledge.jsonl.
+2026-12-28 07:32:11,154 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_medical_genetics.jsonl.
+2026-12-28 07:32:17,522 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_us_history.jsonl.
+2026-12-28 07:32:34,186 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_physics.jsonl.
+2026-12-28 07:32:40,958 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_world_history.jsonl.
+2026-12-28 07:32:45,459 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_virology.jsonl.
+2026-12-28 07:32:51,935 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_microeconomics.jsonl.
+2026-12-28 07:32:57,473 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_econometrics.jsonl.
+2026-12-28 07:33:04,920 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_college_computer_science.jsonl.
+2026-12-28 07:33:15,305 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_biology.jsonl.
+2026-12-28 07:33:41,984 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_abstract_algebra.jsonl.
+2026-12-28 07:33:58,069 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_professional_accounting.jsonl.
+2026-12-28 07:34:07,532 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_philosophy.jsonl.
+2026-12-28 07:34:17,342 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_professional_medicine.jsonl.
+2026-12-28 07:34:27,551 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_nutrition.jsonl.
+2026-12-28 07:34:30,809 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_global_facts.jsonl.
+2026-12-28 07:34:39,408 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_machine_learning.jsonl.
+2026-12-28 07:34:49,281 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_security_studies.jsonl.
+2026-12-28 07:34:51,738 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_public_relations.jsonl.
+2026-12-28 07:35:04,877 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_professional_psychology.jsonl.
+2026-12-28 07:35:13,748 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_prehistory.jsonl.
+2026-12-28 07:35:16,657 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_anatomy.jsonl.
+2026-12-28 07:35:20,794 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_human_sexuality.jsonl.
+2026-12-28 07:35:28,606 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_college_medicine.jsonl.
+2026-12-28 07:35:32,986 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_government_and_politics.jsonl.
+2026-12-28 07:35:44,388 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_college_chemistry.jsonl.
+2026-12-28 07:35:48,263 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_logical_fallacies.jsonl.
+2026-12-28 07:35:51,354 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_geography.jsonl.
+2026-12-28 07:36:21,600 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_elementary_mathematics.jsonl.
+2026-12-28 07:36:26,048 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_human_aging.jsonl.
+2026-12-28 07:37:28,801 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_college_mathematics.jsonl.
+2026-12-28 07:37:40,625 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_psychology.jsonl.
+2026-12-28 07:38:00,337 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_formal_logic.jsonl.
+2026-12-28 07:38:15,140 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_statistics.jsonl.
+2026-12-28 07:38:18,357 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_international_law.jsonl.
+2026-12-28 07:39:47,701 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_mathematics.jsonl.
+2026-12-28 07:39:52,901 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_computer_science.jsonl.
+2026-12-28 07:40:01,527 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_conceptual_physics.jsonl.
+2026-12-28 07:40:18,033 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_miscellaneous.jsonl.
+2026-12-28 07:40:35,729 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_chemistry.jsonl.
+2026-12-28 07:40:41,905 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_marketing.jsonl.
+2026-12-28 07:41:40,237 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_professional_law.jsonl.
+2026-12-28 07:41:42,727 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_management.jsonl.
+2026-12-28 07:41:56,676 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_college_physics.jsonl.
+2026-12-28 07:41:58,872 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_jurisprudence.jsonl.
+2026-12-28 07:42:01,111 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_world_religions.jsonl.
+2026-12-28 07:42:05,625 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_sociology.jsonl.
+2026-12-28 07:42:08,411 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_us_foreign_policy.jsonl.
+2026-12-28 07:42:18,708 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_high_school_macroeconomics.jsonl.
+2026-12-28 07:42:21,282 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_computer_security.jsonl.
+2026-12-28 07:42:42,802 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_moral_scenarios.jsonl.
+2026-12-28 07:42:49,215 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_moral_disputes.jsonl.
+2026-12-28 07:42:58,852 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_electrical_engineering.jsonl.
+2026-12-28 07:43:05,219 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_astronomy.jsonl.
+2026-12-28 07:43:08,999 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/mmlu_college_biology.jsonl.
+2026-12-28 07:43:09,047 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/mmlu report table:
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Model              | Dataset   | Metric          | Subset                              |   Num |   Score | Cat.0          |
++====================+===========+=================+=====================================+=======+=========+================+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_european_history        |   165 |  0.697  | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_us_history              |   204 |  0.7108 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_world_history           |   237 |  0.7679 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | philosophy                          |   311 |  0.5916 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | prehistory                          |   324 |  0.6173 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | logical_fallacies                   |   163 |  0.638  | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | formal_logic                        |   126 |  0.4048 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | international_law                   |   121 |  0.6942 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | professional_law                    |  1534 |  0.414  | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | jurisprudence                       |   108 |  0.6481 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | world_religions                     |   171 |  0.6608 | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | moral_scenarios                     |   895 |  0.305  | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | moral_disputes                      |   346 |  0.604  | Humanities     |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | business_ethics                     |   100 |  0.5    | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | clinical_knowledge                  |   265 |  0.6264 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | medical_genetics                    |   100 |  0.61   | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | virology                            |   166 |  0.4699 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | professional_accounting             |   282 |  0.4362 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | professional_medicine               |   272 |  0.6176 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | nutrition                           |   306 |  0.5294 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | global_facts                        |   100 |  0.43   | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | anatomy                             |   135 |  0.6074 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | college_medicine                    |   173 |  0.5376 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | human_aging                         |   223 |  0.5695 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | miscellaneous                       |   783 |  0.6922 | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | marketing                           |   234 |  0.735  | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | management                          |   103 |  0.699  | Other          |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_physics                 |   151 |  0.3377 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | college_computer_science            |   100 |  0.52   | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_biology                 |   310 |  0.6548 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | abstract_algebra                    |   100 |  0.31   | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | machine_learning                    |   112 |  0.4732 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | college_chemistry                   |   100 |  0.34   | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | elementary_mathematics              |   378 |  0.4497 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | college_mathematics                 |   100 |  0.3    | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_statistics              |   216 |  0.4815 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_mathematics             |   270 |  0.3333 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_computer_science        |   100 |  0.63   | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | conceptual_physics                  |   235 |  0.4851 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_chemistry               |   203 |  0.4384 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | college_physics                     |   102 |  0.4118 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | computer_security                   |   100 |  0.6    | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | electrical_engineering              |   145 |  0.4207 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | astronomy                           |   152 |  0.5526 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | college_biology                     |   144 |  0.7083 | STEM           |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_microeconomics          |   238 |  0.584  | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | econometrics                        |   114 |  0.3772 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | security_studies                    |   245 |  0.6367 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | public_relations                    |   110 |  0.6818 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | professional_psychology             |   612 |  0.6046 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | human_sexuality                     |   131 |  0.6947 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_government_and_politics |   193 |  0.7409 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_geography               |   198 |  0.6667 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_psychology              |   545 |  0.7651 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | sociology                           |   201 |  0.791  | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | us_foreign_policy                   |   100 |  0.78   | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | high_school_macroeconomics          |   390 |  0.5333 | Social Science |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy | OVERALL                             | 14042 |  0.5518 | -              |
++--------------------+-----------+-----------------+-------------------------------------+-------+---------+----------------+ 
+
+2026-12-28 07:43:09,047 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 07:43:09,049 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/mmlu.json 
+
+2026-12-28 07:43:09,049 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/mmlu
+2026-12-28 07:43:09,116 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/ifeval
+2026-12-28 07:43:09,116 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/ifeval
+2026-12-28 07:43:11,999 - evalscope - INFO - Loading dataset: dataset_name: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/ifeval > subsets: ['default']
+2026-12-28 07:43:12,695 - evalscope - INFO - Use settings: > few_shot_num: 0, > few_shot_split: None, > target_eval_split: train
+2026-12-28 07:46:18,041 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/ifeval_default.jsonl.
+2026-12-28 07:46:24,976 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/ifeval report table:
++--------------------+-----------+-------------------------+----------+-------+---------+---------+
+| Model              | Dataset   | Metric                  | Subset   |   Num |   Score | Cat.0   |
++====================+===========+=========================+==========+=======+=========+=========+
+| Llama-1238----lora | ifeval    | prompt_level_strict_acc | default  |   541 |  0.4713 | default |
++--------------------+-----------+-------------------------+----------+-------+---------+---------+
+| Llama-1238----lora | ifeval    | inst_level_strict_acc   | default  |   541 |  0.5887 | default |
++--------------------+-----------+-------------------------+----------+-------+---------+---------+
+| Llama-1238----lora | ifeval    | prompt_level_loose_acc  | default  |   541 |  0.512  | default |
++--------------------+-----------+-------------------------+----------+-------+---------+---------+
+| Llama-1238----lora | ifeval    | inst_level_loose_acc    | default  |   541 |  0.6319 | default |
++--------------------+-----------+-------------------------+----------+-------+---------+---------+ 
+
+2026-12-28 07:46:24,976 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 07:46:24,977 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/ifeval.json 
+
+2026-12-28 07:46:24,977 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/ifeval
+2026-12-28 07:46:24,981 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/race
+2026-12-28 07:46:24,982 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/race
+2026-12-28 07:46:26,516 - evalscope - INFO - Use settings: > few_shot_num: 3, > few_shot_split: train, > target_eval_split: test
+2026-12-28 07:48:01,550 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/race_high.jsonl.
+2026-12-28 07:48:29,147 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/race_middle.jsonl.
+2026-12-28 07:48:29,523 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/race report table:
++--------------------+-----------+-----------------+----------+-------+---------+---------+
+| Model              | Dataset   | Metric          | Subset   |   Num |   Score | Cat.0   |
++====================+===========+=================+==========+=======+=========+=========+
+| Llama-1238----lora | race      | AverageAccuracy | high     |  3498 |  0.803  | default |
++--------------------+-----------+-----------------+----------+-------+---------+---------+
+| Llama-1238----lora | race      | AverageAccuracy | middle   |  1436 |  0.8447 | default |
++--------------------+-----------+-----------------+----------+-------+---------+---------+
+| Llama-1238----lora | race      | AverageAccuracy | OVERALL  |  4934 |  0.8151 | -       |
++--------------------+-----------+-----------------+----------+-------+---------+---------+ 
+
+2026-12-28 07:48:29,523 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 07:48:29,524 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/race.json 
+
+2026-12-28 07:48:29,524 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/race
+2026-12-28 07:48:29,551 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/bbh
+2026-12-28 07:48:29,552 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/bbh
+2026-12-28 07:48:29,729 - evalscope - INFO - Use default settings: > few_shot_num: 3, > few_shot_split: None, > target_eval_split: test
+2026-12-28 07:49:02,968 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_temporal_sequences.jsonl.
+2026-12-28 07:49:51,359 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_disambiguation_qa.jsonl.
+2026-12-28 07:50:12,124 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_date_understanding.jsonl.
+2026-12-28 07:50:42,767 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_tracking_shuffled_objects_three_objects.jsonl.
+2026-12-28 07:50:58,063 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_penguins_in_a_table.jsonl.
+2026-12-28 07:52:46,043 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_geometric_shapes.jsonl.
+2026-12-28 07:53:14,456 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_snarks.jsonl.
+2026-12-28 07:54:09,613 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_ruin_names.jsonl.
+2026-12-28 07:55:40,920 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_tracking_shuffled_objects_seven_objects.jsonl.
+2026-12-28 07:56:38,075 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_tracking_shuffled_objects_five_objects.jsonl.
+2026-12-28 07:57:06,219 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_logical_deduction_three_objects.jsonl.
+2026-12-28 07:58:19,495 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_hyperbaton.jsonl.
+2026-12-28 07:59:06,936 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_logical_deduction_five_objects.jsonl.
+2026-12-28 08:00:41,687 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_logical_deduction_seven_objects.jsonl.
+2026-12-28 08:01:13,130 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_movie_recommendation.jsonl.
+2026-12-28 08:01:55,103 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_salient_translation_error_detection.jsonl.
+2026-12-28 08:02:22,603 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_reasoning_about_colored_objects.jsonl.
+2026-12-28 08:03:26,082 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_multistep_arithmetic_two.jsonl.
+2026-12-28 08:04:07,939 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_navigate.jsonl.
+2026-12-28 08:06:44,881 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_dyck_languages.jsonl.
+2026-12-28 08:10:10,535 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_word_sorting.jsonl.
+2026-12-28 08:10:19,834 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_sports_understanding.jsonl.
+2026-12-28 08:11:22,932 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_boolean_expressions.jsonl.
+2026-12-28 08:11:47,683 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_object_counting.jsonl.
+2026-12-28 08:13:09,957 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_formal_fallacies.jsonl.
+2026-12-28 08:13:30,879 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_causal_judgement.jsonl.
+2026-12-28 08:14:25,455 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/bbh_web_of_lies.jsonl.
+2026-12-28 08:14:25,520 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/bbh report table:
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Model              | Dataset   | Metric          | Subset                                  |   Num |   Score | Cat.0   |
++====================+===========+=================+=========================================+=======+=========+=========+
+| Llama-1238----lora | bbh       | AverageAccuracy | temporal_sequences                      |   250 |  0.576  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | disambiguation_qa                       |   250 |  0.556  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | date_understanding                      |   250 |  0.732  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | tracking_shuffled_objects_three_objects |   250 |  0.556  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | penguins_in_a_table                     |   146 |  0.7808 | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | geometric_shapes                        |   250 |  0.592  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | snarks                                  |   178 |  0.6742 | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | ruin_names                              |   250 |  0.664  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | tracking_shuffled_objects_seven_objects |   250 |  0.492  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | tracking_shuffled_objects_five_objects  |   250 |  0.496  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | logical_deduction_three_objects         |   250 |  0.796  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | hyperbaton                              |   250 |  0.832  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | logical_deduction_five_objects          |   250 |  0.456  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | logical_deduction_seven_objects         |   250 |  0.424  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | movie_recommendation                    |   250 |  0.8    | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | salient_translation_error_detection     |   250 |  0.56   | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | reasoning_about_colored_objects         |   250 |  0.776  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | multistep_arithmetic_two                |   250 |  0.448  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | navigate                                |   250 |  0.82   | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | dyck_languages                          |   250 |  0.056  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | word_sorting                            |   250 |  0.16   | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | sports_understanding                    |   250 |  0.836  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | boolean_expressions                     |   250 |  0.88   | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | object_counting                         |   250 |  0.848  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | formal_fallacies                        |   250 |  0.54   | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | causal_judgement                        |   187 |  0.5455 | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | web_of_lies                             |   250 |  0.996  | default |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+
+| Llama-1238----lora | bbh       | AverageAccuracy | OVERALL                                 |  6511 |  0.6234 | -       |
++--------------------+-----------+-----------------+-----------------------------------------+-------+---------+---------+ 
+
+2026-12-28 08:14:25,520 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 08:14:25,521 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/bbh.json 
+
+2026-12-28 08:14:25,521 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/bbh
+2026-12-28 08:14:25,567 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/humaneval/humaneval.json
+2026-12-28 08:14:25,577 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/humaneval/humaneval.json
+2026-12-28 08:14:25,584 - evalscope - INFO - Use settings: > few_shot_num: 0, > few_shot_split: None, > target_eval_split: test
+2026-12-28 08:14:51,550 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/humaneval_openai_humaneval.jsonl.
+2026-12-28 08:15:12,077 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/humaneval/humaneval.json report table:
++--------------------+-----------+----------+------------------+-------+---------+---------+
+| Model              | Dataset   | Metric   | Subset           |   Num |   Score | Cat.0   |
++====================+===========+==========+==================+=======+=========+=========+
+| Llama-1238----lora | humaneval | Pass@1   | openai_humaneval |   164 |  0.6037 | default |
++--------------------+-----------+----------+------------------+-------+---------+---------+ 
+
+2026-12-28 08:15:12,077 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 08:15:12,078 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/humaneval.json 
+
+2026-12-28 08:15:12,078 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/humaneval/humaneval.json
+2026-12-28 08:15:12,080 - evalscope - INFO - Start evaluating on dataset /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/trivia_qa
+2026-12-28 08:15:12,080 - evalscope - INFO - Loading dataset from local disk: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/trivia_qa
+2026-12-28 08:15:13,291 - evalscope - INFO - Use settings: > few_shot_num: 5, > few_shot_split: dev, > target_eval_split: test
+2026-12-28 08:19:02,882 - evalscope - INFO - Dump predictions to outputs/Llama-1238----lora/predictions/Llama-1238----lora/trivia_qa_default.jsonl.
+2026-12-28 08:19:08,833 - evalscope - INFO - 
+/data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/trivia_qa report table:
++--------------------+-----------+-----------------+----------+-------+---------+---------+
+| Model              | Dataset   | Metric          | Subset   |   Num |   Score | Cat.0   |
++====================+===========+=================+==========+=======+=========+=========+
+| Llama-1238----lora | trivia_qa | AverageAccuracy | default  | 17944 |  0.6146 | default |
++--------------------+-----------+-----------------+----------+-------+---------+---------+ 
+
+2026-12-28 08:19:08,833 - evalscope - INFO - Skipping report analysis (`analysis_report=False`).
+2026-12-28 08:19:08,834 - evalscope - INFO - Dump report to: outputs/Llama-1238----lora/reports/Llama-1238----lora/trivia_qa.json 
+
+2026-12-28 08:19:08,834 - evalscope - INFO - Evaluation finished on /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/trivia_qa
+2026-12-28 08:19:09,017 - evalscope - INFO - Overall report table: 
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Model              | Dataset   | Metric                  | Subset                                  |   Num |   Score | Cat.0          |
++====================+===========+=========================+=========================================+=======+=========+================+
+| Llama-1238----lora | bbh       | AverageAccuracy         | temporal_sequences                      |   250 |  0.576  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | disambiguation_qa                       |   250 |  0.556  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | date_understanding                      |   250 |  0.732  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | tracking_shuffled_objects_three_objects |   250 |  0.556  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | penguins_in_a_table                     |   146 |  0.7808 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | geometric_shapes                        |   250 |  0.592  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | snarks                                  |   178 |  0.6742 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | ruin_names                              |   250 |  0.664  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | tracking_shuffled_objects_seven_objects |   250 |  0.492  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | tracking_shuffled_objects_five_objects  |   250 |  0.496  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | logical_deduction_three_objects         |   250 |  0.796  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | hyperbaton                              |   250 |  0.832  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | logical_deduction_five_objects          |   250 |  0.456  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | logical_deduction_seven_objects         |   250 |  0.424  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | movie_recommendation                    |   250 |  0.8    | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | salient_translation_error_detection     |   250 |  0.56   | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | reasoning_about_colored_objects         |   250 |  0.776  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | multistep_arithmetic_two                |   250 |  0.448  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | navigate                                |   250 |  0.82   | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | dyck_languages                          |   250 |  0.056  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | word_sorting                            |   250 |  0.16   | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | sports_understanding                    |   250 |  0.836  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | boolean_expressions                     |   250 |  0.88   | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | object_counting                         |   250 |  0.848  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | formal_fallacies                        |   250 |  0.54   | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | causal_judgement                        |   187 |  0.5455 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | web_of_lies                             |   250 |  0.996  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | bbh       | AverageAccuracy         | OVERALL                                 |  6511 |  0.6234 | -              |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | gsm8k     | AverageAccuracy         | main                                    |  1319 |  0.765  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | hellaswag | AverageAccuracy         | default                                 | 10042 |  0.7606 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | humaneval | Pass@1                  | openai_humaneval                        |   164 |  0.6037 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | ifeval    | prompt_level_strict_acc | default                                 |   541 |  0.4713 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | ifeval    | inst_level_strict_acc   | default                                 |   541 |  0.5887 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | ifeval    | prompt_level_loose_acc  | default                                 |   541 |  0.512  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | ifeval    | inst_level_loose_acc    | default                                 |   541 |  0.6319 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_european_history            |   165 |  0.697  | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_us_history                  |   204 |  0.7108 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_world_history               |   237 |  0.7679 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | philosophy                              |   311 |  0.5916 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | prehistory                              |   324 |  0.6173 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | logical_fallacies                       |   163 |  0.638  | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | formal_logic                            |   126 |  0.4048 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | international_law                       |   121 |  0.6942 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | professional_law                        |  1534 |  0.414  | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | jurisprudence                           |   108 |  0.6481 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | world_religions                         |   171 |  0.6608 | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | moral_scenarios                         |   895 |  0.305  | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | moral_disputes                          |   346 |  0.604  | Humanities     |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | business_ethics                         |   100 |  0.5    | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | clinical_knowledge                      |   265 |  0.6264 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | medical_genetics                        |   100 |  0.61   | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | virology                                |   166 |  0.4699 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | professional_accounting                 |   282 |  0.4362 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | professional_medicine                   |   272 |  0.6176 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | nutrition                               |   306 |  0.5294 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | global_facts                            |   100 |  0.43   | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | anatomy                                 |   135 |  0.6074 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | college_medicine                        |   173 |  0.5376 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | human_aging                             |   223 |  0.5695 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | miscellaneous                           |   783 |  0.6922 | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | marketing                               |   234 |  0.735  | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | management                              |   103 |  0.699  | Other          |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_physics                     |   151 |  0.3377 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | college_computer_science                |   100 |  0.52   | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_biology                     |   310 |  0.6548 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | abstract_algebra                        |   100 |  0.31   | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | machine_learning                        |   112 |  0.4732 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | college_chemistry                       |   100 |  0.34   | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | elementary_mathematics                  |   378 |  0.4497 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | college_mathematics                     |   100 |  0.3    | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_statistics                  |   216 |  0.4815 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_mathematics                 |   270 |  0.3333 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_computer_science            |   100 |  0.63   | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | conceptual_physics                      |   235 |  0.4851 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_chemistry                   |   203 |  0.4384 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | college_physics                         |   102 |  0.4118 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | computer_security                       |   100 |  0.6    | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | electrical_engineering                  |   145 |  0.4207 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | astronomy                               |   152 |  0.5526 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | college_biology                         |   144 |  0.7083 | STEM           |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_microeconomics              |   238 |  0.584  | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | econometrics                            |   114 |  0.3772 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | security_studies                        |   245 |  0.6367 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | public_relations                        |   110 |  0.6818 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | professional_psychology                 |   612 |  0.6046 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | human_sexuality                         |   131 |  0.6947 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_government_and_politics     |   193 |  0.7409 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_geography                   |   198 |  0.6667 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_psychology                  |   545 |  0.7651 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | sociology                               |   201 |  0.791  | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | us_foreign_policy                       |   100 |  0.78   | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | high_school_macroeconomics              |   390 |  0.5333 | Social Science |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | mmlu      | AverageAccuracy         | OVERALL                                 | 14042 |  0.5518 | -              |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | race      | AverageAccuracy         | high                                    |  3498 |  0.803  | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | race      | AverageAccuracy         | middle                                  |  1436 |  0.8447 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | race      | AverageAccuracy         | OVERALL                                 |  4934 |  0.8151 | -              |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+
+| Llama-1238----lora | trivia_qa | AverageAccuracy         | default                                 | 17944 |  0.6146 | default        |
++--------------------+-----------+-------------------------+-----------------------------------------+-------+---------+----------------+ 
+
+2026-12-28 08:19:09,017 - evalscope - INFO - Finished evaluation for Llama-1238----lora on ['gsm8k', 'hellaswag', 'mmlu', 'ifeval', 'race', 'bbh', 'humaneval', 'trivia_qa']
+2026-12-28 08:19:09,018 - evalscope - INFO - Output directory: outputs/Llama-1238----lora

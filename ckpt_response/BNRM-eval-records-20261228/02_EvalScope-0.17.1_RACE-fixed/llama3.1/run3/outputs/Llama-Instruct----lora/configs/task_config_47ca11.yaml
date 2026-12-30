@@ -1,0 +1,362 @@
+analysis_report: false
+api_key: EMPTY
+api_url: http://127.0.0.1:8801/v1
+chat_template: null
+dataset_args:
+  bbh:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/bbh
+    description: The BBH (Big Bench Hard) benchmark is a collection of challenging
+      tasks designed to evaluate the reasoning capabilities of AI models. It includes
+      both free-form and multiple-choice tasks, covering a wide range of reasoning
+      skills.
+    eval_split: test
+    extra_params: {}
+    few_shot_num: 3
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - AverageAccuracy
+    model_adapter: generation
+    name: bbh
+    output_types:
+    - generation
+    pretty_name: BBH
+    prompt_template: 'Q: {query}
+
+      A: Let''s think step by step.'
+    query_template: null
+    subset_list:
+    - temporal_sequences
+    - disambiguation_qa
+    - date_understanding
+    - tracking_shuffled_objects_three_objects
+    - penguins_in_a_table
+    - geometric_shapes
+    - snarks
+    - ruin_names
+    - tracking_shuffled_objects_seven_objects
+    - tracking_shuffled_objects_five_objects
+    - logical_deduction_three_objects
+    - hyperbaton
+    - logical_deduction_five_objects
+    - logical_deduction_seven_objects
+    - movie_recommendation
+    - salient_translation_error_detection
+    - reasoning_about_colored_objects
+    - multistep_arithmetic_two
+    - navigate
+    - dyck_languages
+    - word_sorting
+    - sports_understanding
+    - boolean_expressions
+    - object_counting
+    - formal_fallacies
+    - causal_judgement
+    - web_of_lies
+    system_prompt: null
+    tags:
+    - Reasoning
+    train_split: null
+  gsm8k:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/gsm8k
+    description: GSM8K (Grade School Math 8K) is a dataset of grade school math problems,
+      designed to evaluate the mathematical reasoning abilities of AI models.
+    eval_split: test
+    extra_params: {}
+    few_shot_num: 4
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - AverageAccuracy
+    model_adapter: generation
+    name: gsm8k
+    output_types:
+    - generation
+    pretty_name: GSM8K
+    prompt_template: 'Question: {query}
+
+      Let''s think step by step
+
+      Answer:'
+    query_template: null
+    subset_list:
+    - main
+    system_prompt: null
+    tags:
+    - Mathematics
+    train_split: null
+  hellaswag:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/hellaswag
+    description: HellaSwag is a benchmark for commonsense reasoning in natural language
+      understanding tasks. It consists of multiple-choice questions where the model
+      must select the most plausible continuation of a given context.
+    eval_split: validation
+    extra_params: {}
+    few_shot_num: 0
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - AverageAccuracy
+    model_adapter: multiple_choice_logits
+    name: hellaswag
+    output_types:
+    - multiple_choice_logits
+    - generation
+    pretty_name: HellaSwag
+    prompt_template: '{query}'
+    query_template: null
+    subset_list:
+    - default
+    system_prompt: null
+    tags:
+    - Commonsense
+    - MCQ
+    - Knowledge
+    train_split: train
+  humaneval:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/humaneval/humaneval.json
+    description: HumanEval is a benchmark for evaluating the ability of code generation
+      models to write Python functions based on given specifications. It consists
+      of programming tasks with a defined input-output behavior.
+    eval_split: test
+    extra_params:
+      num_workers: 4
+      timeout: 4
+    few_shot_num: 0
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - Pass@1
+    model_adapter: generation
+    name: humaneval
+    output_types:
+    - generation
+    pretty_name: HumanEval
+    prompt_template: 'Read the following function signature and docstring, and fully
+      implement the function described. Your response should only contain the code
+      for this function.
+
+      {query}'
+    query_template: null
+    subset_list:
+    - openai_humaneval
+    system_prompt: null
+    tags:
+    - Coding
+    train_split: null
+  ifeval:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/ifeval
+    description: IFEval is a benchmark for evaluating instruction-following language
+      models, focusing on their ability to understand and respond to various prompts.
+      It includes a diverse set of tasks and metrics to assess model performance comprehensively.
+    eval_split: train
+    extra_params: {}
+    few_shot_num: 0
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - prompt_level_strict_acc
+    - inst_level_strict_acc
+    - prompt_level_loose_acc
+    - inst_level_loose_acc
+    model_adapter: generation
+    name: ifeval
+    output_types:
+    - generation
+    pretty_name: IFEval
+    prompt_template: ''
+    query_template: null
+    subset_list:
+    - default
+    system_prompt: null
+    tags:
+    - Instruction-Following
+    train_split: null
+  mmlu:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/mmlu
+    description: The MMLU (Massive Multitask Language Understanding) benchmark is
+      a comprehensive evaluation suite designed to assess the performance of language
+      models across a wide range of subjects and tasks. It includes multiple-choice
+      questions from various domains, such as history, science, mathematics, and more,
+      providing a robust measure of a model's understanding and reasoning capabilities.
+    eval_split: test
+    extra_params: {}
+    few_shot_num: 0
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - AverageAccuracy
+    model_adapter: generation
+    name: mmlu
+    output_types:
+    - multiple_choice_logits
+    - generation
+    pretty_name: MMLU
+    prompt_template: 'Answer the following multiple choice question about {subset_name}.
+      The last line of your response should be of the following format: ''Answer:
+      $LETTER'' (without quotes) where LETTER is one of ABCD. Think step by step before
+      answering.
+
+
+      {query}'
+    query_template: null
+    subset_list:
+    - high_school_european_history
+    - business_ethics
+    - clinical_knowledge
+    - medical_genetics
+    - high_school_us_history
+    - high_school_physics
+    - high_school_world_history
+    - virology
+    - high_school_microeconomics
+    - econometrics
+    - college_computer_science
+    - high_school_biology
+    - abstract_algebra
+    - professional_accounting
+    - philosophy
+    - professional_medicine
+    - nutrition
+    - global_facts
+    - machine_learning
+    - security_studies
+    - public_relations
+    - professional_psychology
+    - prehistory
+    - anatomy
+    - human_sexuality
+    - college_medicine
+    - high_school_government_and_politics
+    - college_chemistry
+    - logical_fallacies
+    - high_school_geography
+    - elementary_mathematics
+    - human_aging
+    - college_mathematics
+    - high_school_psychology
+    - formal_logic
+    - high_school_statistics
+    - international_law
+    - high_school_mathematics
+    - high_school_computer_science
+    - conceptual_physics
+    - miscellaneous
+    - high_school_chemistry
+    - marketing
+    - professional_law
+    - management
+    - college_physics
+    - jurisprudence
+    - world_religions
+    - sociology
+    - us_foreign_policy
+    - high_school_macroeconomics
+    - computer_security
+    - moral_scenarios
+    - moral_disputes
+    - electrical_engineering
+    - astronomy
+    - college_biology
+    system_prompt: null
+    tags:
+    - Knowledge
+    - MCQ
+    train_split: train
+  race:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/race
+    description: RACE is a benchmark for testing reading comprehension and reasoning
+      abilities of neural models. It is constructed from Chinese middle and high school
+      examinations.
+    eval_split: test
+    extra_params: {}
+    few_shot_num: 3
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - AverageAccuracy
+    model_adapter: multiple_choice_logits
+    name: race
+    output_types:
+    - multiple_choice_logits
+    - generation
+    pretty_name: RACE
+    prompt_template: null
+    query_template: null
+    subset_list:
+    - high
+    - middle
+    system_prompt: null
+    tags:
+    - Reasoning
+    - MCQ
+    train_split: train
+  trivia_qa:
+    dataset_id: /data/guowei/tmp/bnrm0171-sft-sk1000-20261227/inputs/trivia_qa
+    description: TriviaQA is a large-scale reading comprehension dataset consisting
+      of question-answer pairs collected from trivia websites. It includes questions
+      with multiple possible answers, making it suitable for evaluating the ability
+      of models to understand and generate answers based on context.
+    eval_split: test
+    extra_params: {}
+    few_shot_num: 5
+    few_shot_random: false
+    filters: null
+    metric_list:
+    - AverageAccuracy
+    model_adapter: generation
+    name: trivia_qa
+    output_types:
+    - generation
+    pretty_name: TriviaQA
+    prompt_template: null
+    query_template: null
+    subset_list:
+    - default
+    system_prompt: null
+    tags:
+    - QA
+    - Reading Comprehension
+    train_split: dev
+dataset_dir: /data/guowei/tmp/bnrm-DIR-bbh3-racefix-20261228/BNRM-Llama31-Instruct/cache/ms/datasets
+dataset_hub: modelscope
+datasets:
+- gsm8k
+- hellaswag
+- mmlu
+- ifeval
+- race
+- bbh
+- humaneval
+- trivia_qa
+debug: false
+dry_run: false
+eval_backend: Native
+eval_batch_size: 16
+eval_config: null
+eval_type: service
+generation_config:
+  do_sample: true
+  max_new_tokens: 2048
+  temperature: 0.7
+ignore_errors: true
+judge_model_args: {}
+judge_strategy: auto
+judge_worker_num: 1
+limit: null
+mem_cache: false
+model: Llama-Instruct----lora
+model_args:
+  device_map: auto
+  precision: torch.float16
+  revision: master
+model_id: Llama-Instruct----lora
+model_task: text_generation
+outputs: null
+seed: 42
+stage: all
+stream: false
+template_type: null
+timeout: null
+use_cache: outputs/Llama-Instruct----lora
+work_dir: outputs/Llama-Instruct----lora

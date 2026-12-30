@@ -1,0 +1,103 @@
+{
+    "name": "v0-20260102-073259-checkpoint-1238@ifeval",
+    "dataset_name": "ifeval",
+    "dataset_pretty_name": "IFEval",
+    "dataset_description": "IFEval is a benchmark for evaluating instruction-following language models, focusing on their ability to understand and respond to various prompts. It includes a diverse set of tasks and metrics to assess model performance comprehensively.",
+    "model_name": "v0-20260102-073259-checkpoint-1238",
+    "score": 0.5241,
+    "metrics": [
+        {
+            "name": "mean_prompt_level_strict",
+            "num": 477,
+            "score": 0.5241,
+            "macro_score": 0.5241,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 477,
+                    "score": 0.5241,
+                    "macro_score": 0.5241,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.5241,
+                            "num": 477
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "mean_inst_level_strict",
+            "num": 477,
+            "score": 0.6317,
+            "macro_score": 0.6317,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 477,
+                    "score": 0.6317,
+                    "macro_score": 0.6317,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.6317,
+                            "num": 477
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "mean_prompt_level_loose",
+            "num": 477,
+            "score": 0.5681,
+            "macro_score": 0.5681,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 477,
+                    "score": 0.5681,
+                    "macro_score": 0.5681,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.5681,
+                            "num": 477
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "mean_inst_level_loose",
+            "num": 477,
+            "score": 0.6642,
+            "macro_score": 0.6642,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 477,
+                    "score": 0.6642,
+                    "macro_score": 0.6642,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.6642,
+                            "num": 477
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

@@ -1,0 +1,164 @@
+{
+    "name": "Llama-Instruct----lora@bbh",
+    "dataset_name": "bbh",
+    "dataset_pretty_name": "BBH",
+    "dataset_description": "The BBH (Big Bench Hard) benchmark is a collection of challenging tasks designed to evaluate the reasoning capabilities of AI models. It includes both free-form and multiple-choice tasks, covering a wide range of reasoning skills.",
+    "model_name": "Llama-Instruct----lora",
+    "score": 0.6776,
+    "metrics": [
+        {
+            "name": "AverageAccuracy",
+            "num": 6511,
+            "score": 0.6776,
+            "macro_score": 0.6776,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 6511,
+                    "score": 0.6776,
+                    "macro_score": 0.6775,
+                    "subsets": [
+                        {
+                            "name": "temporal_sequences",
+                            "score": 0.748,
+                            "num": 250
+                        },
+                        {
+                            "name": "disambiguation_qa",
+                            "score": 0.528,
+                            "num": 250
+                        },
+                        {
+                            "name": "date_understanding",
+                            "score": 0.752,
+                            "num": 250
+                        },
+                        {
+                            "name": "tracking_shuffled_objects_three_objects",
+                            "score": 0.78,
+                            "num": 250
+                        },
+                        {
+                            "name": "penguins_in_a_table",
+                            "score": 0.7397,
+                            "num": 146
+                        },
+                        {
+                            "name": "geometric_shapes",
+                            "score": 0.508,
+                            "num": 250
+                        },
+                        {
+                            "name": "snarks",
+                            "score": 0.7416,
+                            "num": 178
+                        },
+                        {
+                            "name": "ruin_names",
+                            "score": 0.78,
+                            "num": 250
+                        },
+                        {
+                            "name": "tracking_shuffled_objects_seven_objects",
+                            "score": 0.8,
+                            "num": 250
+                        },
+                        {
+                            "name": "tracking_shuffled_objects_five_objects",
+                            "score": 0.824,
+                            "num": 250
+                        },
+                        {
+                            "name": "logical_deduction_three_objects",
+                            "score": 0.864,
+                            "num": 250
+                        },
+                        {
+                            "name": "hyperbaton",
+                            "score": 0.784,
+                            "num": 250
+                        },
+                        {
+                            "name": "logical_deduction_five_objects",
+                            "score": 0.556,
+                            "num": 250
+                        },
+                        {
+                            "name": "logical_deduction_seven_objects",
+                            "score": 0.416,
+                            "num": 250
+                        },
+                        {
+                            "name": "movie_recommendation",
+                            "score": 0.54,
+                            "num": 250
+                        },
+                        {
+                            "name": "salient_translation_error_detection",
+                            "score": 0.56,
+                            "num": 250
+                        },
+                        {
+                            "name": "reasoning_about_colored_objects",
+                            "score": 0.776,
+                            "num": 250
+                        },
+                        {
+                            "name": "multistep_arithmetic_two",
+                            "score": 0.676,
+                            "num": 250
+                        },
+                        {
+                            "name": "navigate",
+                            "score": 0.884,
+                            "num": 250
+                        },
+                        {
+                            "name": "dyck_languages",
+                            "score": 0.06,
+                            "num": 250
+                        },
+                        {
+                            "name": "word_sorting",
+                            "score": 0.528,
+                            "num": 250
+                        },
+                        {
+                            "name": "sports_understanding",
+                            "score": 0.772,
+                            "num": 250
+                        },
+                        {
+                            "name": "boolean_expressions",
+                            "score": 0.892,
+                            "num": 250
+                        },
+                        {
+                            "name": "object_counting",
+                            "score": 0.884,
+                            "num": 250
+                        },
+                        {
+                            "name": "formal_fallacies",
+                            "score": 0.42,
+                            "num": 250
+                        },
+                        {
+                            "name": "causal_judgement",
+                            "score": 0.492,
+                            "num": 187
+                        },
+                        {
+                            "name": "web_of_lies",
+                            "score": 0.988,
+                            "num": 250
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}

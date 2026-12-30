@@ -1,0 +1,103 @@
+{
+    "name": "Llama-1238----lora@ifeval",
+    "dataset_name": "ifeval",
+    "dataset_pretty_name": "IFEval",
+    "dataset_description": "IFEval is a benchmark for evaluating instruction-following language models, focusing on their ability to understand and respond to various prompts. It includes a diverse set of tasks and metrics to assess model performance comprehensively.",
+    "model_name": "Llama-1238----lora",
+    "score": 0.4732,
+    "metrics": [
+        {
+            "name": "prompt_level_strict_acc",
+            "num": 541,
+            "score": 0.4732,
+            "macro_score": 0.4732,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 541,
+                    "score": 0.4732,
+                    "macro_score": 0.4732,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.4732,
+                            "num": 541
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "inst_level_strict_acc",
+            "num": 541,
+            "score": 0.5827,
+            "macro_score": 0.5827,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 541,
+                    "score": 0.5827,
+                    "macro_score": 0.5827,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.5827,
+                            "num": 541
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "prompt_level_loose_acc",
+            "num": 541,
+            "score": 0.5102,
+            "macro_score": 0.5102,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 541,
+                    "score": 0.5102,
+                    "macro_score": 0.5102,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.5102,
+                            "num": 541
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "inst_level_loose_acc",
+            "num": 541,
+            "score": 0.6211,
+            "macro_score": 0.6211,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 541,
+                    "score": 0.6211,
+                    "macro_score": 0.6211,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.6211,
+                            "num": 541
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "analysis": "N/A"
+}
