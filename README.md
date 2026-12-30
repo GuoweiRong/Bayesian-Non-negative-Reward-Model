@@ -62,7 +62,7 @@ Our reward models are released through the Hugging Face collection below.
 | Contents | Open-source reward models, checkpoints, and related resources for Bayesian non-negative reward modeling. |
 
 LoRA adapters and evaluation results for both PPO-trained policy models are available in [`ckpt_response/`](https://github.com/GuoweiRong/Bayesian-Non-negative-Reward-Model/tree/main/ckpt_response).
-[`01`](./ckpt_response/BNRM-eval-records-20261228/01_original_EvalScope-1.x/) contains the evaluation logs and policy checkpoints from the experiments reported in our original paper, and [`02`](./ckpt_response/BNRM-eval-records-20261228/02_EvalScope-0.17.1_RACE-fixed/) contains the results of re-evaluating the same checkpoints using the corrected evaluation protocol.
+[`01`](./ckpt_response/BNRM-eval-records-20261228/01_original_EvalScope-1.x/) contains the evaluation records and policy checkpoints from the experiments reported in our original paper, and [`02`](./ckpt_response/BNRM-eval-records-20261228/02_EvalScope-0.17.1_RACE-fixed/) contains the results of re-evaluating the same checkpoints using the corrected evaluation protocol.
 
 <a id="rewardbench-results"></a>
 ## 📈 RewardBench Results
