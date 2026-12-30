@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling">
+  <a href="https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-model">
     <img src="https://img.shields.io/badge/HuggingFace-BNRM%20Models-ffcc4d?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face">
   </a>
   <a href="https://arxiv.org/abs/2602.10623">
@@ -58,8 +58,11 @@ Our reward models are released through the Hugging Face collection below.
 
 | Resource | Link |
 | --- | --- |
-| 🤗 Model collection | [GuoweiRong/bayesian-non-negative-reward-modeling](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) |
+| 🤗 Model collection | [GuoweiRong/bayesian-non-negative-reward-model](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-model) |
 | Contents | Open-source reward models, checkpoints, and related resources for Bayesian non-negative reward modeling. |
+
+LoRA adapters and evaluation results for both PPO-trained policy models are available in [`ckpt_response/`](https://github.com/GuoweiRong/Bayesian-Non-negative-Reward-Model/tree/main/ckpt_response).
+[`01`](./ckpt_response/BNRM-eval-records-20261228/01_original_EvalScope-1.x/) contains the evaluation logs and policy checkpoints from the experiments reported in our original paper, and [`02`](./ckpt_response/BNRM-eval-records-20261228/02_EvalScope-0.17.1_RACE-fixed/) contains the results of re-evaluating the same checkpoints using the corrected evaluation protocol.
 
 <a id="rewardbench-results"></a>
 ## 📈 RewardBench Results
@@ -71,32 +74,32 @@ Results are reported on [RewardBench](https://github.com/allenai/reward-bench). 
 | Model | Average | Chat | Chat Hard | Safety | Reasoning |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | BT | 64.5 | **95.8** | 37.3 | 59.9 | 64.8 |
-| [BT-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | **72.5 (+8.0)** | 95.6 (-0.2) | **43.3 (+6.0)** | <u>80.9 (+21.0)</u> | **70.1 (+5.3)** |
-| [GRM-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | <u>71.8 (+5.0)</u> | <u>95.7 (+1.6)</u> | <u>41.6 (-0.3)</u> | **81.5 (+12.0)** | <u>68.4 (+6.9)</u> |
+| BT-BNRM | **72.5 (+8.0)** | 95.6 (-0.2) | **43.3 (+6.0)** | <u>80.9 (+21.0)</u> | **70.1 (+5.3)** |
+| GRM-BNRM | <u>71.8 (+5.0)</u> | <u>95.7 (+1.6)</u> | <u>41.6 (-0.3)</u> | **81.5 (+12.0)** | <u>68.4 (+6.9)</u> |
 
 ### Gemma-2-2B-it LoRA Unified-Feedback-40K
 
 | Model | Average | Chat | Chat Hard | Safety | Reasoning |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | BT | 75.7 | 96.1 | 50.7 | 80.9 | 75.0 |
-| [BT-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | <u>79.7 (+4.0)</u> | <u>97.1 (+1.0)</u> | **56.3 (+5.6)** | <u>85.3 (+4.4)</u> | <u>79.9 (+4.9)</u> |
-| [GRM-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | **80.5 (+3.2)** | **97.5 (+1.1)** | <u>54.3 (+4.3)</u> | **86.2 (+1.9)** | **84.1 (+5.6)** |
+| BT-BNRM | <u>79.7 (+4.0)</u> | <u>97.1 (+1.0)</u> | **56.3 (+5.6)** | <u>85.3 (+4.4)</u> | <u>79.9 (+4.9)</u> |
+| GRM-BNRM | **80.5 (+3.2)** | **97.5 (+1.1)** | <u>54.3 (+4.3)</u> | **86.2 (+1.9)** | **84.1 (+5.6)** |
 
 ### Gemma-2B-it LoRA Unified-Feedback-400K
 
 | Model | Average | Chat | Chat Hard | Safety | Reasoning |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | BT | 68.2 | 95.5 | 38.0 | 73.8 | 65.3 |
-| [BT-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | **73.2 (+5.0)** | **96.4 (+0.9)** | <u>41.7 (+3.7)</u> | **81.8 (+8.0)** | **72.9 (+7.6)** |
-| [GRM-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | <u>71.3 (+0.5)</u> | <u>95.7 (-2.1)</u> | **42.1 (+0.0)** | <u>80.8 (+2.9)</u> | <u>66.7 (+1.5)</u> |
+| BT-BNRM | **73.2 (+5.0)** | **96.4 (+0.9)** | <u>41.7 (+3.7)</u> | **81.8 (+8.0)** | **72.9 (+7.6)** |
+| GRM-BNRM | <u>71.3 (+0.5)</u> | <u>95.7 (-2.1)</u> | **42.1 (+0.0)** | <u>80.8 (+2.9)</u> | <u>66.7 (+1.5)</u> |
 
 ### Gemma-2-2B-it LoRA Unified-Feedback-400K
 
 | Model | Average | Chat | Chat Hard | Safety | Reasoning |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | BT | 77.5 | 97.2 | 51.4 | 83.2 | 78.3 |
-| [BT-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | **79.5 (+2.0)** | **97.5 (+0.3)** | <u>51.7 (+0.3)</u> | <u>84.9 (+1.7)</u> | **83.8 (+5.5)** |
-| [GRM-BNRM](https://huggingface.co/collections/GuoweiRong/bayesian-non-negative-reward-modeling) | <u>79.4 (+1.7)</u> | <u>97.4 (-0.5)</u> | **52.9 (+2.1)** | **85.1 (+0.5)** | <u>82.3 (+4.7)</u> |
+| BT-BNRM | **79.5 (+2.0)** | **97.5 (+0.3)** | <u>51.7 (+0.3)</u> | <u>84.9 (+1.7)</u> | **83.8 (+5.5)** |
+| GRM-BNRM | <u>79.4 (+1.7)</u> | <u>97.4 (-0.5)</u> | **52.9 (+2.1)** | **85.1 (+0.5)** | <u>82.3 (+4.7)</u> |
 
 ### Advantages in Low-Resource and Noisy Settings
 
